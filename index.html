@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas 2025</title>
+    <style>
+        body {
+            background-color: #052d14; /* Darker Forest Green */
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace; /* Monospace looks best for typing */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            border: 4px double #d4af37;
+            padding: 60px;
+            border-radius: 15px;
+            background-color: rgba(139, 0, 0, 0.85); /* Crimson Red */
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            min-width: 400px;
+            z-index: 2;
+        }
+
+        #typing-text {
+            font-size: 3.5rem;
+            font-weight: bold;
+            display: inline-block;
+            min-height: 1.2em;
+        }
+
+        /* The cursor effect */
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            background-color: #d4af37;
+            margin-left: 5px;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .snowflake {
+            color: #fff;
+            position: absolute;
+            top: -10%;
+            user-select: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <span id="typing-text"></span><span class="cursor">|</span>
+    </div>
+
+    <script>
+        const textElement = document.getElementById('typing-text');
+        const phrases = [
+            "Happy christmas!",
+            "Season's Greetings!",
+            "Happy Holidays!",
+            "Peace on Earth.",
+            "Happy 2025!"
+        ];
+        
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        let typeSpeed = 150;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            
+            if (isDeleting) {
+                // Remove characters
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typeSpeed = 75; // Deleting is faster
+            } else {
+                // Add characters
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                typeSpeed = 150;
+            }
+
+            // Logic for switching between typing and deleting
+            if (!isDeleting && charIndex === currentPhrase.length) {
+                // Pause at the end of the phrase
+                isDeleting = true;
+                typeSpeed = 2000; 
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        // Snowflake generator
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.innerHTML = '❄';
+            snowflake.classList.add('snowflake');
+            snowflake.style.left = Math.random() * 100 + 'vw';
+            snowflake.style.animationDuration = Math.random() * 3 + 4 + 's';
+            snowflake.style.opacity = Math.random();
+            snowflake.style.fontSize = Math.random() * 15 + 10 + 'px';
+
+            document.body.appendChild(snowflake);
+            setTimeout(() => snowflake.remove(), 7000);
+        }
+
+        // Start typing and snow
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(type, 500);
+            setInterval(createSnowflake, 150);
+        });
+    </script>
+</body>
+</html>
